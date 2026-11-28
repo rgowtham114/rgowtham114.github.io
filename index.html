@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#10131c">
+    <meta
+      name="description"
+      content="Portfolio of Ravula Gowtham Kumar — developer building web applications and AI-powered tools."
+    >
+    <title>Ravula Gowtham Kumar — Portfolio</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #10131c;
+        --panel: #171b27;
+        --text: #f3f4f8;
+        --muted: #a4aabd;
+        --accent: #9be4c2;
+        --line: #2b3140;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        background:
+          radial-gradient(ellipse at 85% 4%, rgb(91 135 125 / 17%), transparent 34rem),
+          var(--bg);
+        color: var(--text);
+        line-height: 1.65;
+      }
+
+      a {
+        color: inherit;
+        text-decoration-color: var(--accent);
+        text-underline-offset: 0.25em;
+      }
+
+      a:hover {
+        color: var(--accent);
+      }
+
+      .wrap {
+        width: min(100% - 2.5rem, 940px);
+        margin-inline: auto;
+      }
+
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1.5rem;
+        padding-block: 1.5rem;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .brand {
+        font-weight: 750;
+        letter-spacing: -0.04em;
+        text-decoration: none;
+      }
+
+      nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1.25rem;
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+
+      nav a {
+        text-decoration: none;
+      }
+
+      main {
+        padding-block: 5.5rem 4rem;
+      }
+
+      .eyebrow {
+        color: var(--accent);
+        font-size: 0.8rem;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        max-width: 760px;
+        margin: 0.7rem 0 1rem;
+        font-size: clamp(2.8rem, 8vw, 5.4rem);
+        letter-spacing: -0.075em;
+        line-height: 1.02;
+      }
+
+      .intro {
+        max-width: 650px;
+        color: var(--muted);
+        font-size: clamp(1.05rem, 2.5vw, 1.25rem);
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.8rem;
+        margin-top: 1.8rem;
+      }
+
+      .button {
+        display: inline-block;
+        padding: 0.7rem 1rem;
+        border: 1px solid var(--line);
+        border-radius: 0.7rem;
+        text-decoration: none;
+      }
+
+      .button.primary {
+        border-color: var(--accent);
+        background: var(--accent);
+        color: #10131c;
+        font-weight: 700;
+      }
+
+      section {
+        padding-block: 3.3rem;
+        border-top: 1px solid var(--line);
+      }
+
+      h2 {
+        margin: 0 0 1.4rem;
+        font-size: 1.7rem;
+        letter-spacing: -0.04em;
+      }
+
+      .projects {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+        gap: 1rem;
+      }
+
+      .card {
+        padding: 1.3rem;
+        border: 1px solid var(--line);
+        border-radius: 1rem;
+        background: rgb(23 27 39 / 82%);
+      }
+
+      .card h3 {
+        margin: 0 0 0.5rem;
+        font-size: 1.1rem;
+      }
+
+      .card p,
+      .muted {
+        color: var(--muted);
+      }
+
+      .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.45rem;
+        margin-top: 1rem;
+      }
+
+      .tag {
+        padding: 0.2rem 0.55rem;
+        border: 1px solid var(--line);
+        border-radius: 99px;
+        color: var(--accent);
+        font-size: 0.78rem;
+      }
+
+      footer {
+        padding-block: 1.5rem 2.5rem;
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      @media (max-width: 520px) {
+        header {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+
+        main {
+          padding-top: 4rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <a class="brand" href="#top">Ravula Gowtham Kumar</a>
+        <nav aria-label="Main navigation">
+          <a href="#projects">Projects</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </header>
+
+      <main id="top">
+        <p class="eyebrow">Web developer · AI projects</p>
+        <h1>Building useful web apps and AI-powered tools.</h1>
+        <p class="intro">
+          Hi, I'm <strong>Ravula Gowtham Kumar</strong>. I build full-stack web applications
+          and explore AI agents with React, TypeScript, Gemini, Google ADK, and
+          cloud data tools.
+        </p>
+        <div class="actions">
+          <a class="button primary" href="#projects">Explore my work</a>
+          <a class="button" href="https://github.com/rgowtham114">Visit my GitHub</a>
+        </div>
+
+        <section id="projects">
+          <h2>Selected projects</h2>
+          <div class="projects">
+            <article class="card">
+              <h3><a href="https://github.com/rgowtham114/BigQuery-MCP-ADK-Gemini-Data-Agent-Studio">BigQuery MCP + ADK Gemini Data Agent</a></h3>
+              <p>A conversational data agent designed to inspect datasets, run read-only BigQuery queries, and summarize insights.</p>
+              <div class="tags">
+                <span class="tag">Google ADK</span>
+                <span class="tag">Gemini</span>
+                <span class="tag">BigQuery MCP</span>
+                <span class="tag">Cloud Run</span>
+              </div>
+            </article>
+            <article class="card">
+              <h3><a href="https://github.com/rgowtham114/ai---barista---agent">AI Barista Agent</a></h3>
+              <p>A coffee-shop assistant that answers menu questions and recommends drinks and pastries based on preferences.</p>
+              <div class="tags">
+                <span class="tag">React</span>
+                <span class="tag">Express</span>
+                <span class="tag">Gemini</span>
+              </div>
+            </article>
+            <article class="card">
+              <h3><a href="https://github.com/rgowtham114/E-Commerce-Application">E-Commerce Application</a></h3>
+              <p>A shopping app with product search, categories, cart and wishlist, authentication, and checkout flows.</p>
+              <div class="tags">
+                <span class="tag">React</span>
+                <span class="tag">TypeScript</span>
+                <span class="tag">Vite</span>
+              </div>
+            </article>
+            <article class="card">
+              <h3><a href="https://github.com/rgowtham114/1M1B-AI-for-Sustainability-Project-Studio">AI for Sustainability</a></h3>
+              <p>An AI-based project exploring solutions to sustainability challenges.</p>
+              <div class="tags">
+                <span class="tag">TypeScript</span>
+              </div>
+            </article>
+            <article class="card">
+              <h3><a href="https://github.com/rgowtham114/SharePal-project">SharePal Project</a></h3>
+              <p>A recreation of the SharePal website with a modern user interface.</p>
+              <div class="tags">
+                <span class="tag">TypeScript</span>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="about">
+          <h2>About</h2>
+          <p class="muted">
+            I enjoy building practical interfaces and exploring how AI agents
+            can make information and everyday tasks easier to work with. My
+            recent projects include web apps, generative AI assistants, and
+            cloud-based data tools.
+          </p>
+        </section>
+
+        <section id="contact">
+          <h2>Let's connect</h2>
+          <p class="muted">
+            Explore my projects or connect with me on
+            <a href="https://github.com/rgowtham114">GitHub</a>.
+          </p>
+        </section>
+      </main>
+
+      <footer>
+        <span>© <span id="year">2026</span> Ravula Gowtham Kumar</span>
+        · Built with HTML and CSS
+      </footer>
+    </div>
+  </body>
+</html>
