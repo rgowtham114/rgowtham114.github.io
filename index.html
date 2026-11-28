@@ -13,186 +13,217 @@
       :root {
         color-scheme: dark;
         --bg: #10131c;
-        --panel: #171b27;
-        --text: #f3f4f8;
-        --muted: #a4aabd;
-        --accent: #9be4c2;
-        --line: #2b3140;
+        --panel: #181d29;
+        --text: #f4f5f8;
+        --muted: #a4adbd;
+        --accent: #a3f0cb;
+        --accent-strong: #67d9a5;
+        --line: #2b3443;
         font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       }
 
-      * {
-        box-sizing: border-box;
-      }
-
-      html {
-        scroll-behavior: smooth;
-      }
-
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
       body {
         margin: 0;
         background:
-          radial-gradient(ellipse at 85% 4%, rgb(91 135 125 / 17%), transparent 34rem),
+          radial-gradient(ellipse at 82% 5%, rgb(103 217 165 / 16%), transparent 32rem),
+          radial-gradient(ellipse at 0% 40%, rgb(79 109 173 / 10%), transparent 30rem),
           var(--bg);
         color: var(--text);
-        line-height: 1.65;
+        line-height: 1.7;
       }
-
-      a {
-        color: inherit;
-        text-decoration-color: var(--accent);
-        text-underline-offset: 0.25em;
-      }
-
-      a:hover {
-        color: var(--accent);
-      }
-
-      .wrap {
-        width: min(100% - 2.5rem, 940px);
-        margin-inline: auto;
-      }
-
+      a { color: inherit; text-decoration-color: var(--accent); text-underline-offset: 0.25em; }
+      a:hover { color: var(--accent); }
+      .wrap { width: min(100% - 2.5rem, 1040px); margin-inline: auto; }
       header {
         display: flex;
         justify-content: space-between;
         align-items: center;
         gap: 1.5rem;
-        padding-block: 1.5rem;
-        border-bottom: 1px solid var(--line);
+        padding-block: 1.35rem;
+        border-bottom: 1px solid rgb(164 173 189 / 13%);
       }
-
-      .brand {
-        font-weight: 750;
-        letter-spacing: -0.04em;
-        text-decoration: none;
+      .brand { font-weight: 760; letter-spacing: -0.04em; text-decoration: none; }
+      nav { display: flex; flex-wrap: wrap; gap: 1.4rem; color: var(--muted); font-size: 0.92rem; }
+      nav a { text-decoration: none; transition: color 160ms ease; }
+      main { padding-block: 4.8rem 3.5rem; }
+      .hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 260px;
+        align-items: center;
+        gap: clamp(2rem, 7vw, 5rem);
+        padding-block: 1.6rem 4.8rem;
       }
-
-      nav {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 1.25rem;
-        color: var(--muted);
-        font-size: 0.92rem;
-      }
-
-      nav a {
-        text-decoration: none;
-      }
-
-      main {
-        padding-block: 5.5rem 4rem;
-      }
-
       .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.55rem;
+        margin: 0;
         color: var(--accent);
-        font-size: 0.8rem;
-        font-weight: 700;
+        font-size: 0.78rem;
+        font-weight: 750;
         letter-spacing: 0.14em;
         text-transform: uppercase;
       }
-
+      .eyebrow::before {
+        width: 0.5rem;
+        height: 0.5rem;
+        border-radius: 50%;
+        background: var(--accent-strong);
+        box-shadow: 0 0 1rem var(--accent-strong);
+        content: "";
+      }
       h1 {
-        max-width: 760px;
-        margin: 0.7rem 0 1rem;
-        font-size: clamp(2.8rem, 8vw, 5.4rem);
+        max-width: 720px;
+        margin: 1rem 0 1.1rem;
+        font-size: clamp(2.8rem, 7.5vw, 5.6rem);
         letter-spacing: -0.075em;
-        line-height: 1.02;
+        line-height: 0.99;
       }
-
-      .intro {
-        max-width: 650px;
-        color: var(--muted);
-        font-size: clamp(1.05rem, 2.5vw, 1.25rem);
+      h1 span {
+        color: var(--accent);
+        background: linear-gradient(100deg, #a3f0cb, #83d7ef);
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
       }
-
-      .actions {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.8rem;
-        margin-top: 1.8rem;
-      }
-
+      .intro { max-width: 650px; margin: 0; color: var(--muted); font-size: clamp(1.05rem, 2.2vw, 1.2rem); }
+      .actions { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1.8rem; }
       .button {
-        display: inline-block;
-        padding: 0.7rem 1rem;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 2.9rem;
+        padding: 0.65rem 1rem;
         border: 1px solid var(--line);
-        border-radius: 0.7rem;
+        border-radius: 0.75rem;
         text-decoration: none;
+        font-size: 0.92rem;
+        font-weight: 650;
+        transition: transform 160ms ease, border-color 160ms ease, background 160ms ease;
       }
-
-      .button.primary {
-        border-color: var(--accent);
-        background: var(--accent);
-        color: #10131c;
-        font-weight: 700;
+      .button:hover { transform: translateY(-2px); border-color: var(--accent); }
+      .button.primary { border-color: var(--accent); background: var(--accent); color: #10131c; }
+      .profile-card {
+        position: relative;
+        padding: 1.15rem;
+        border: 1px solid rgb(163 240 203 / 22%);
+        border-radius: 1.4rem;
+        background: linear-gradient(145deg, rgb(29 39 52 / 95%), rgb(20 25 36 / 95%));
+        box-shadow: 0 1.5rem 5rem rgb(0 0 0 / 23%);
+        text-align: center;
       }
-
-      section {
-        padding-block: 3.3rem;
-        border-top: 1px solid var(--line);
+      .profile-card::before {
+        position: absolute;
+        z-index: -1;
+        inset: -1px;
+        border-radius: inherit;
+        background: linear-gradient(145deg, rgb(163 240 203 / 22%), transparent 55%);
+        content: "";
+        filter: blur(1.3rem);
       }
-
-      h2 {
-        margin: 0 0 1.4rem;
-        font-size: 1.7rem;
-        letter-spacing: -0.04em;
+      .avatar {
+        display: block;
+        width: 100%;
+        aspect-ratio: 1;
+        border: 1px solid rgb(255 255 255 / 13%);
+        border-radius: 1rem;
+        object-fit: cover;
       }
-
-      .projects {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
-        gap: 1rem;
+      .profile-card strong { display: block; margin-top: 1rem; letter-spacing: -0.02em; }
+      .profile-card span { color: var(--muted); font-size: 0.86rem; }
+      section { padding-block: 3.6rem; border-top: 1px solid rgb(164 173 189 / 13%); }
+      .section-heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: end;
+        gap: 1.5rem;
+        margin-bottom: 1.6rem;
       }
-
+      h2 { margin: 0; font-size: clamp(1.65rem, 3vw, 2.1rem); letter-spacing: -0.05em; }
+      .section-heading p { max-width: 440px; margin: 0; color: var(--muted); font-size: 0.94rem; }
+      .projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 1rem; }
       .card {
-        padding: 1.3rem;
+        position: relative;
+        display: flex;
+        min-height: 225px;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 1.45rem;
+        overflow: hidden;
         border: 1px solid var(--line);
         border-radius: 1rem;
-        background: rgb(23 27 39 / 82%);
+        background: linear-gradient(145deg, rgb(28 34 47 / 94%), rgb(21 25 36 / 90%));
+        transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
       }
-
-      .card h3 {
-        margin: 0 0 0.5rem;
-        font-size: 1.1rem;
+      .card::after {
+        position: absolute;
+        top: -4rem;
+        right: -4rem;
+        width: 9rem;
+        height: 9rem;
+        border-radius: 50%;
+        background: rgb(103 217 165 / 6%);
+        content: "";
+        transition: background 180ms ease;
       }
-
-      .card p,
-      .muted {
-        color: var(--muted);
-      }
-
-      .tags {
+      .card:hover { transform: translateY(-4px); border-color: rgb(163 240 203 / 55%); box-shadow: 0 1rem 2rem rgb(0 0 0 / 18%); }
+      .card:hover::after { background: rgb(103 217 165 / 13%); }
+      .project-type { margin: 0 0 0.65rem; color: var(--accent); font-size: 0.74rem; font-weight: 750; letter-spacing: 0.12em; text-transform: uppercase; }
+      .card h3 { margin: 0 0 0.55rem; font-size: 1.12rem; line-height: 1.35; letter-spacing: -0.025em; }
+      .card h3 a { text-decoration: none; }
+      .card p, .muted { color: var(--muted); }
+      .card p { margin: 0; font-size: 0.93rem; }
+      .tags { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: auto; padding-top: 1.2rem; }
+      .tag { padding: 0.2rem 0.58rem; border: 1px solid var(--line); border-radius: 99px; color: #c4cfdd; font-size: 0.75rem; }
+      .about-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 2rem; }
+      .about-grid p { margin: 0; }
+      .toolbox {
         display: flex;
         flex-wrap: wrap;
-        gap: 0.45rem;
-        margin-top: 1rem;
+        align-content: flex-start;
+        gap: 0.55rem;
       }
-
-      .tag {
-        padding: 0.2rem 0.55rem;
-        border: 1px solid var(--line);
-        border-radius: 99px;
-        color: var(--accent);
-        font-size: 0.78rem;
+      .toolbox .tag { padding: 0.38rem 0.7rem; border-color: rgb(163 240 203 / 20%); color: var(--accent); }
+      .contact-panel {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 2rem;
+        padding: clamp(1.4rem, 4vw, 2.2rem);
+        border: 1px solid rgb(163 240 203 / 20%);
+        border-radius: 1.1rem;
+        background: linear-gradient(120deg, rgb(31 47 54 / 90%), rgb(24 29 41 / 96%));
       }
-
+      .contact-panel h2 { margin-bottom: 0.4rem; }
+      .contact-panel p { margin: 0; color: var(--muted); }
       footer {
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
         padding-block: 1.5rem 2.5rem;
-        border-top: 1px solid var(--line);
+        border-top: 1px solid rgb(164 173 189 / 13%);
         color: var(--muted);
-        font-size: 0.9rem;
+        font-size: 0.88rem;
       }
-
+      @media (max-width: 700px) {
+        .hero { grid-template-columns: 1fr; gap: 2rem; padding-bottom: 3.6rem; }
+        .profile-card { display: grid; grid-template-columns: 82px 1fr; align-items: center; gap: 0 1rem; max-width: 360px; text-align: left; }
+        .avatar { grid-row: span 2; width: 82px; border-radius: 0.8rem; }
+        .profile-card strong { align-self: end; margin-top: 0; }
+        .profile-card span { align-self: start; }
+        .about-grid { grid-template-columns: 1fr; gap: 1.2rem; }
+        .section-heading { align-items: flex-start; flex-direction: column; gap: 0.5rem; }
+      }
       @media (max-width: 520px) {
-        header {
-          align-items: flex-start;
-          flex-direction: column;
-        }
-
-        main {
-          padding-top: 4rem;
-        }
+        .wrap { width: min(100% - 1.5rem, 1040px); }
+        header { align-items: flex-start; flex-direction: column; gap: 0.8rem; }
+        nav { gap: 1rem; }
+        main { padding-top: 3.5rem; }
+        .contact-panel, footer { align-items: flex-start; flex-direction: column; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
       }
     </style>
   </head>
@@ -208,23 +239,36 @@
       </header>
 
       <main id="top">
-        <p class="eyebrow">Web developer · AI projects</p>
-        <h1>Building useful web apps and AI-powered tools.</h1>
-        <p class="intro">
-          Hi, I'm <strong>Ravula Gowtham Kumar</strong>. I build full-stack web applications
-          and explore AI agents with React, TypeScript, Gemini, Google ADK, and
-          cloud data tools.
-        </p>
-        <div class="actions">
-          <a class="button primary" href="#projects">Explore my work</a>
-          <a class="button" href="https://github.com/rgowtham114">Visit my GitHub</a>
+        <div class="hero">
+          <div>
+            <p class="eyebrow">Web developer · AI projects</p>
+            <h1>Building useful web apps and <span>AI-powered tools.</span></h1>
+            <p class="intro">
+              Hi, I'm <strong>Ravula Gowtham Kumar</strong>. I build full-stack web applications
+              and explore AI agents with React, TypeScript, Gemini, Google ADK, and
+              cloud data tools.
+            </p>
+            <div class="actions">
+              <a class="button primary" href="#projects">Explore my work <span aria-hidden="true">&nbsp;↘</span></a>
+              <a class="button" href="https://github.com/rgowtham114">Visit my GitHub</a>
+            </div>
+          </div>
+          <a class="profile-card" href="https://github.com/rgowtham114" aria-label="View Ravula Gowtham Kumar's GitHub profile">
+            <img class="avatar" src="https://avatars.githubusercontent.com/u/220339763?v=4" alt="GitHub avatar of Ravula Gowtham Kumar">
+            <strong>Ravula Gowtham Kumar</strong>
+            <span>@rgowtham114</span>
+          </a>
         </div>
 
         <section id="projects">
-          <h2>Selected projects</h2>
+          <div class="section-heading">
+            <h2>Selected projects</h2>
+            <p>A few things I've been building across AI, data, and full-stack web development.</p>
+          </div>
           <div class="projects">
             <article class="card">
-              <h3><a href="https://github.com/rgowtham114/BigQuery-MCP-ADK-Gemini-Data-Agent-Studio">BigQuery MCP + ADK Gemini Data Agent</a></h3>
+              <p class="project-type">AI · Data · Cloud</p>
+              <h3><a href="https://github.com/rgowtham114/BigQuery-MCP-ADK-Gemini-Data-Agent-Studio">Gemini BigQuery Data Agent ↗</a></h3>
               <p>A conversational data agent designed to inspect datasets, run read-only BigQuery queries, and summarize insights.</p>
               <div class="tags">
                 <span class="tag">Google ADK</span>
@@ -234,7 +278,8 @@
               </div>
             </article>
             <article class="card">
-              <h3><a href="https://github.com/rgowtham114/ai---barista---agent">AI Barista Agent</a></h3>
+              <p class="project-type">Generative AI · Full stack</p>
+              <h3><a href="https://github.com/rgowtham114/ai---barista---agent">AI Barista Agent ↗</a></h3>
               <p>A coffee-shop assistant that answers menu questions and recommends drinks and pastries based on preferences.</p>
               <div class="tags">
                 <span class="tag">React</span>
@@ -243,7 +288,8 @@
               </div>
             </article>
             <article class="card">
-              <h3><a href="https://github.com/rgowtham114/E-Commerce-Application">E-Commerce Application</a></h3>
+              <p class="project-type">Web app · E-commerce</p>
+              <h3><a href="https://github.com/rgowtham114/E-Commerce-Application">E-Commerce Application ↗</a></h3>
               <p>A shopping app with product search, categories, cart and wishlist, authentication, and checkout flows.</p>
               <div class="tags">
                 <span class="tag">React</span>
@@ -252,14 +298,16 @@
               </div>
             </article>
             <article class="card">
-              <h3><a href="https://github.com/rgowtham114/1M1B-AI-for-Sustainability-Project-Studio">AI for Sustainability</a></h3>
+              <p class="project-type">AI · Sustainability</p>
+              <h3><a href="https://github.com/rgowtham114/1M1B-AI-for-Sustainability-Project-Studio">AI for Sustainability ↗</a></h3>
               <p>An AI-based project exploring solutions to sustainability challenges.</p>
               <div class="tags">
                 <span class="tag">TypeScript</span>
               </div>
             </article>
             <article class="card">
-              <h3><a href="https://github.com/rgowtham114/SharePal-project">SharePal Project</a></h3>
+              <p class="project-type">Web · UI recreation</p>
+              <h3><a href="https://github.com/rgowtham114/SharePal-project">SharePal Project ↗</a></h3>
               <p>A recreation of the SharePal website with a modern user interface.</p>
               <div class="tags">
                 <span class="tag">TypeScript</span>
@@ -269,27 +317,44 @@
         </section>
 
         <section id="about">
-          <h2>About</h2>
-          <p class="muted">
-            I enjoy building practical interfaces and exploring how AI agents
-            can make information and everyday tasks easier to work with. My
-            recent projects include web apps, generative AI assistants, and
-            cloud-based data tools.
-          </p>
+          <div class="section-heading">
+            <h2>About me</h2>
+            <p>Curious by nature, focused on building practical things.</p>
+          </div>
+          <div class="about-grid">
+            <p class="muted">
+              I enjoy building practical interfaces and exploring how AI agents
+              can make information and everyday tasks easier to work with. My
+              recent projects include web apps, generative AI assistants, and
+              cloud-based data tools.
+            </p>
+            <div class="toolbox" aria-label="Technologies used in my projects">
+              <span class="tag">React</span>
+              <span class="tag">TypeScript</span>
+              <span class="tag">Vite</span>
+              <span class="tag">Express</span>
+              <span class="tag">Gemini</span>
+              <span class="tag">Google ADK</span>
+              <span class="tag">BigQuery MCP</span>
+              <span class="tag">Google Cloud</span>
+            </div>
+          </div>
         </section>
 
         <section id="contact">
-          <h2>Let's connect</h2>
-          <p class="muted">
-            Explore my projects or connect with me on
-            <a href="https://github.com/rgowtham114">GitHub</a>.
-          </p>
+          <div class="contact-panel">
+            <div>
+              <h2>Let's connect</h2>
+              <p>Explore what I'm building and follow along on GitHub.</p>
+            </div>
+            <a class="button primary" href="https://github.com/rgowtham114">Find me on GitHub ↗</a>
+          </div>
         </section>
       </main>
 
       <footer>
         <span>© <span id="year">2026</span> Ravula Gowtham Kumar</span>
-        · Built with HTML and CSS
+        <span>Designed and built with HTML &amp; CSS</span>
       </footer>
     </div>
   </body>
