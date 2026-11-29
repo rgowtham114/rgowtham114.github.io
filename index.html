@@ -29,6 +29,8 @@
       a { color: inherit; }
       a:focus-visible { outline: 3px solid var(--cyan); outline-offset: 4px; }
       .page { width: min(100%, 560px); margin: 0 auto; }
+      .github-card-section { margin: 1.25rem 0 2rem; text-align: center; }
+      github-card { display: inline-block; max-width: 100%; --gh-accent: var(--cyan); }
       .profile {
         padding: clamp(1.4rem, 6vw, 2.4rem);
         border: 1px solid var(--line);
@@ -104,6 +106,9 @@
         <p class="bio">I build practical web applications and explore helpful AI agents and cloud data tools.</p>
         <a class="profile-link" href="https://github.com/rgowtham114" target="_blank" rel="noopener noreferrer">Visit my GitHub profile <span aria-hidden="true">↗</span></a>
       </header>
+      <section class="github-card-section" aria-label="GitHub profile card">
+        <github-card data-user="rgowtham114" data-theme="dark"></github-card>
+      </section>
       <section aria-labelledby="projects-title">
         <h2 class="section-title" id="projects-title">Selected projects</h2>
         <div class="links">
@@ -116,5 +121,6 @@
       </section>
       <footer>Built with curiosity · <a href="https://github.com/rgowtham114" target="_blank" rel="noopener noreferrer">GitHub</a></footer>
     </main>
+    <script type="module" src="https://unpkg.com/@rocktimsaikia/github-card@3.0.4/dist/index.js"></script>
   </body>
 </html>
